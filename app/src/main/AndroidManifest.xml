@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://android.com"
-    xmlns:tools="http://android.com">
+<manifest xmlns:android="http://schemas[點]android[點]com/apk/res/android"
+    xmlns:tools="http://schemas[點]android[點]com/tools">
 
     <uses-permission
         android:name="android.permission.PACKAGE_USAGE_STATS"
