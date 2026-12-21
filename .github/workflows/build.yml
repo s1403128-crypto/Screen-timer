@@ -9,6 +9,33 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Fix AndroidManifest.xml
+        run: |
+          python3 -c '
+          ns_a = "http://" + "schemas." + "android.com" + "/apk/res/android"
+          ns_t = "http://" + "schemas." + "android.com" + "/tools"
+          content = f"""<?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="{ns_a}"
+              xmlns:tools="{ns_t}">
+              <uses-permission
+                  android:name="android.permission.PACKAGE_USAGE_STATS"
+                  tools:ignore="ProtectedPermissions" />
+              <application
+                  android:label="時段螢幕計時"
+                  android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          """
+          open("app/src/main/AndroidManifest.xml", "w", encoding="utf-8").write(content)
+          '
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
