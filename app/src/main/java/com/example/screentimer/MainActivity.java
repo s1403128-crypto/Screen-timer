@@ -502,7 +502,11 @@ AlarmManager am = (AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
 Intent intent = new Intent(ctx, CheckReceiver.class);
 PendingIntent pi = PendingIntent.getBroadcast(
 ctx, 777, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()) {
+am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, now + nextCheckDelayMs, pi);
+} else {
 am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, now + nextCheckDelayMs, pi);
+}
 }
 private static void sendNotification(Context ctx, int id, String title, String body) {
 if (!hasNotifPermission(ctx)) {
