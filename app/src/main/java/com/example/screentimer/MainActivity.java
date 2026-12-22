@@ -283,6 +283,14 @@ reminderInputs.add(et);
 
 final Runnable[] refreshRows = new Runnable[1];
 refreshRows[0] = () -> {
+// 先把 EditText 從舊 row 脫離，再重建列；否則第二次新增時
+// 會因為同一個 View 已經有 parent 而觸發 IllegalStateException。
+for (int child = 0; child < reminderContainer.getChildCount(); child++) {
+android.view.View oldRow = reminderContainer.getChildAt(child);
+if (oldRow instanceof LinearLayout) {
+((LinearLayout) oldRow).removeAllViews();
+}
+}
 reminderContainer.removeAllViews();
 for (int i = 0; i < reminderInputs.size(); i++) {
 final int index = i;
